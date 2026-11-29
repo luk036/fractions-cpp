@@ -22,6 +22,19 @@ cmake --build build
 xmake
 ```
 
+### Build with xmake
+
+`xmake.lua` mirrors the CMake targets and options.
+
+```bash
+xmake f -m release -y                  # configure
+xmake -y                              # build
+xmake test -v                         # run the doctest suite
+
+xmake f -m release -y --benchmarks=y  # also build every bench/*.cpp
+xmake install -y -o staging           # install headers, library, CMake files
+```
+
 ### Running Tests
 
 ```bash

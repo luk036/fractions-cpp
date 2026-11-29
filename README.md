@@ -47,6 +47,23 @@ Feel free to replace the License with one suited for your project.
 A single `CMakeLists.txt` at the project root defines the library, tests and optional targets.
 During development it is usually convenient to [build everything at once](#build-everything-at-once).
 
+### Build with xmake
+
+An equivalent `xmake.lua` is provided for the [xmake](https://xmake.io) build system.
+Its options mirror the CMake switches.
+
+```bash
+xmake f -m release -y                  # configure
+xmake -y                              # build tests
+xmake test -v                         # run the doctest suite
+
+# optional targets
+xmake f -m release -y --benchmarks=y  # build every bench/*.cpp
+
+# install headers + library (CMake package files included)
+xmake install -y -o staging
+```
+
 ### Build and run test suite
 
 Use the following commands from the project's root directory to run the test suite.
